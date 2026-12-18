@@ -16,6 +16,13 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 瀏覽器開啟 <http://127.0.0.1:3000/>。按 Ctrl+C 停止。正式上線時將整個資料夾的內容放到支援 HTTPS 的靜態主機，保留目錄和檔案名稱的大小寫。
 
+## Render 部署
+
+- 網址為 [one219.onrender.com](https://one219.onrender.com/)，例如 [四縣腔 3 號卡](https://one219.onrender.com/learn.html?number=3&accent=sixian)。
+- Render 的「1219」Web Service 會在 GitHub `main` 分支更新時，依根目錄的 `Dockerfile` 自動建置。GitHub Pages 則使用獨立的 `gh-pages` 分支。
+- 容器使用 Node.js 24，以非 root 帳號啟動 `node index.js`，監聽 `0.0.0.0` 和 Render 提供的 `PORT`。可透過 `/healthz` 檢查是否回應 OK。
+- 本機可用 `npm start` 在 10000 連接埠啟動。若只需要靜態檔案，執行 `npm run build` 後取用 `dist/` 即可。
+
 ## 網站導覽
 
 | 頁面 | 可以做什麼 |

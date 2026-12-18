@@ -1,0 +1,16 @@
+# 只允許應用程式與公開網站檔案進入建置內容。
+*
+!index.js
+!build.js
+!*.html
+!assets/
+!assets/**
+!css/
+!css/**
+!js/
+!js/**
+**/.env*
+**/.git
+**/node_modules
+**/*.log
+**/.DS_Store

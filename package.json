@@ -1,0 +1,11 @@
+{
+  "name": "shike-hakka-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "蒔客｜客語積木互動遊樂園",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node index.js",
+    "build": "node build.js"
+  }
+}
