@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聯絡我們｜蒔客｜客語積木互動遊樂園</title>
+  <meta name="description" content="碰一下，數一下，開口說客話！和小石虎一起玩 NFC 數字與音節積木，認識四縣腔與海陸腔，親子共玩三款客語數字遊戲。">
+  <meta name="theme-color" content="#f9f5ec">
+  <link rel="icon" href="assets/logo/sprout.svg">
+  <link rel="preload" href="assets/fonts/tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script defer src="js/content.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/contact.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header></header>
+  <main id="main">
+    <div class="page-head">
+      <h1><i data-icon="mail"></i>聯絡我們</h1>
+      <p>想認識積木，或邀請蒔客到學校一起玩？</p>
+    </div>
+    <div class="wrap contact">
+      <section class="questions">
+        <div class="hello"><img src="assets/characters/tiger.webp" alt="揮手的小石虎"><h2>常見問題</h2></div>
+        <details>
+          <summary>幾歲可以開始玩？</summary>
+          <p>適合 3～8 歲親子共玩。可以先陪小朋友數圖、找數字，等熟悉了再試拼音配對和簡單算式。操作實體積木時，請大人在旁陪伴。</p>
+        </details>
+        <details>
+          <summary>沒有積木或 NFC 也可以玩嗎？</summary>
+          <p>可以！在<a href="learn.html">客語學習</a>選擇數字就能打開同一張卡。想用實體積木感應，請看<a href="products.html#nfc">手機操作教學</a>。</p>
+        </details>
+        <details>
+          <summary>怎麼切換四縣腔與海陸腔？</summary>
+          <p>學習卡上方和遊戲地圖下方都有腔調按鈕。選好腔調再開始玩，整局就會沿用同一種腔調。</p>
+        </details>
+        <details>
+          <summary>為什麼第一關是看圖試玩？</summary>
+          <p>當所選腔調的錄音還沒備齊時，第一關先練習數小苗。想聽客語，可以和家人從學習卡前往辭典，選好腔調，再點詞條旁的喇叭。</p>
+        </details>
+        <details>
+          <summary>學校可以怎麼一起玩？</summary>
+          <p>試著把地圖投影到教室，一組數小苗，另一組選積木，再一起用客語說數字。想討論課程或推廣活動，請在表單選擇「合作詢問」。</p>
+        </details>
+      </section>
+      <section class="message panel">
+        <h2>寫給蒔客</h2>
+        <p class="note">請由家長或老師填寫，所有欄位皆為必填。</p>
+        <form id="message" novalidate>
+          <fieldset><legend>想聊什麼？</legend>
+            <div class="topics">
+              <label><input type="radio" name="topic" value="product" required checked>商品詢問</label>
+              <label><input type="radio" name="topic" value="cooperation" required>合作詢問</label>
+            </div>
+          </fieldset>
+          <label for="name">怎麼稱呼您？</label>
+          <input type="text" id="name" name="name" required autocomplete="name" maxlength="50" placeholder="您的名字或暱稱" aria-describedby="name-error">
+          <small class="error" id="name-error"></small>
+          <label for="email">電子信箱</label>
+          <input type="email" id="email" name="email" required autocomplete="email" maxlength="160" placeholder="name@example.com" aria-describedby="email-error">
+          <small class="error" id="email-error"></small>
+          <label for="body">想說的話</label>
+          <textarea id="body" name="body" rows="4" maxlength="800" required aria-describedby="body-error"></textarea>
+          <small class="error" id="body-error"></small>
+          <p class="note" id="delivery">尚未設定收件信箱。可先建立草稿，內容只留在您的裝置。</p>
+          <button type="submit" class="btn gold"><i data-icon="mail"></i>預覽詢問信</button>
+        </form>
+      </section>
+    </div>
+    <dialog id="draft" aria-labelledby="draft-title">
+      <div class="modal-inner">
+        <button class="circle" data-close aria-label="關閉預覽"><i data-icon="close"></i></button>
+        <h2 id="draft-title">詢問信草稿</h2>
+        <p class="note" id="draft-note"></p>
+        <pre id="letter"></pre>
+        <div class="row">
+          <button class="btn white" id="copy">複製內容</button>
+          <a class="btn gold" id="save" download="蒔客詢問信.txt">下載草稿</a>
+          <a class="btn" hidden id="email-link">開啟郵件程式</a>
+        </div>
+        <p role="status" id="feedback"></p>
+        <button data-close class="text-link">繼續編輯</button>
+      </div>
+    </dialog>
+  </main>
+  <footer></footer>
+</body>
+</html>

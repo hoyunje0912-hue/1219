@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探索積木｜蒔客｜客語積木互動遊樂園</title>
+  <meta name="description" content="碰一下，數一下，開口說客話！和小石虎一起玩 NFC 數字與音節積木，認識四縣腔與海陸腔，親子共玩三款客語數字遊戲。">
+  <meta name="theme-color" content="#f9f5ec">
+  <link rel="icon" href="assets/logo/sprout.svg">
+  <link rel="preload" href="assets/fonts/tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/products.css">
+  <script defer src="js/content.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/vendor/qrcode.js"></script>
+  <script defer src="js/qr.js"></script>
+  <script defer src="js/products.js"></script>
+</head>
+<body data-page="products">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header></header>
+  <main id="main">
+    <div class="page-head">
+      <h1><i data-icon="cube"></i>探索積木</h1>
+      <p>點一點玩具圖鑑，看看每一種積木怎麼玩！</p>
+    </div>
+    <section class="wrap library" aria-label="玩具圖鑑" id="library"></section>
+    <p class="note caption">產品與包裝皆為設計示意圖。</p>
+    <section class="panel wrap guide" id="nfc">
+      <img src="assets/products/nfc.webp" alt="手機靠近藍色 3 號積木">
+      <div>
+        <div class="kicker"><i data-icon="leaf"></i>親子小教室</div>
+        <h2>手機碰一下，打開學習卡</h2>
+        <ol>
+          <li>解鎖支援 NFC 的手機，確認已開啟 NFC。</li>
+          <li>將手機背面的感應區靠近積木，停留幾秒。</li>
+          <li>點開手機跳出的網址，選擇腔調。有錄音時，點「聽發音」跟著念。</li>
+        </ol>
+        <p class="note">沒有 NFC 也能玩，直接打開下方的 3 號卡吧。</p>
+        <div class="row"><a class="btn gold" href="learn.html?number=3&amp;accent=sixian">試試 3 號積木<i data-icon="right"></i></a><button id="qr" class="text-link" aria-haspopup="dialog">顯示 QR Code</button></div>
+      </div>
+    </section>
+    <dialog aria-labelledby="detail-title" id="detail"></dialog>
+  </main>
+  <footer></footer>
+</body>
+</html>

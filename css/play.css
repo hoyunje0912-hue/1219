@@ -1,0 +1,101 @@
+@import url('learning.css');
+.page-head h1 .icon{color:#e7a230;width:1.1em}
+.map{position:relative;background:url(../assets/images/map.webp) center/cover;aspect-ratio:1903/826;border-radius:42px;box-shadow:0 7px 0 #cedaaa,0 16px 36px #7254230e;outline:6px solid var(--paper)}
+.stop{position:absolute;transform:translate(-50%,-50%);width:23%;display:flex;align-items:center;flex-direction:column;isolation:isolate;border-radius:42px;transition:transform .2s;filter:drop-shadow(0 7px 4px #6f511d35)}
+.stop:hover{transform:translate(-50%,-53%) scale(1.04)}
+.stop:active{transform:translate(-50%,-48%)}
+.stop img{width:52%;aspect-ratio:1;filter:drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 1px #fff);margin:-12% auto -7%}
+.stop span{padding:3px 16px;border-radius:24px;background:var(--tint);color:var(--deep);font-size:clamp(14px,1.2vw,17px);font-weight:900;border:3px solid var(--paper);z-index:2;line-height:1.45}
+.stop b{background:var(--paper);padding:16px 1em 10px;border-radius:60px;font-size:clamp(17px,1.65vw,26px);margin-top:-10px;font-weight:900;box-shadow:0 6px 0 var(--edge);position:relative;white-space:nowrap;line-height:1.4}
+.stop b svg{margin-left:7px;width:.82em;height:1em}
+.stop.done span{background:#477344;color:white}
+.stop span svg{width:17px;margin-right:4px}
+.stop:nth-child(1){left:19%;top:56%}
+.stop:nth-child(2){left:50%;top:33%}
+.stop:nth-child(3){left:80%;top:56%}
+.map-tools{display:flex;justify-content:center;align-items:center;margin-block:34px 12px;gap:4%}
+#collection{font-weight:800}
+#collection svg{color:#76a54c;margin-right:8px}
+#mode{text-align:center;padding:0 16px}
+.kicker{justify-content:center;font-size:16px}
+.modal-inner h2{margin:9px 0 10px}
+.modal-inner p{max-width:365px;margin-inline:auto}
+.modal-inner .notice,.tag{border-radius:22px;width:fit-content;background:#fff0bf;color:#895820;font-size:15px;padding:5px 15px;font-weight:800}
+#as-image{margin:12px auto 0}
+#confirm .row,.win .row{justify-content:center}
+.game{max-width:820px}
+.game-bar,.progress,.plants,.answers{display:flex;align-items:center}
+.game-bar{justify-content:space-between;margin:32px auto 25px;gap:8px}
+.game-bar h1{font-size:clamp(24px,2.4vw,37px)}
+.game-bar button,.hint{display:flex;font-weight:800;align-items:center;gap:8px;min-height:44px}
+.game-bar button:hover,.hint:hover{text-decoration:underline}
+.game-bar .icon,.hint .icon{width:1.1em}
+.arena{padding:24px 6% 32px;text-align:center}
+.progress{justify-content:space-between;padding-bottom:15px;border-bottom:2px dashed var(--line);font-weight:850}
+.plants{gap:12px}
+.plants span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#dbdaca;background:#f1f0e7}
+.plants .grown{background:#e8f2d7;color:#6c984b}
+.plants .grown .icon{animation:grow .5s both;transform-origin:50% 100%}
+#prompt{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 0;min-height:210px}
+.tag{background:#e6efda;color:#4a7040}
+.tag svg{width:18px;margin-right:6px}
+#prompt h2,.win h2{outline:none;font-size:clamp(24px,2.25vw,32px)}
+.pinyin,.equation{font-size:clamp(40px,4vw,60px);font-weight:1000;line-height:1.5}
+.equation b{color:#cc6031;border:3px dashed #e8bb5f;background:#fff3d3;display:inline-block;width:1.36em;line-height:1.2;border-radius:16px}
+#prompt .garden{width:315px;height:102px;gap:13px;background:#f3f4da;border-radius:28px;padding:6px 20px}
+#prompt .garden span{font-weight:800;color:var(--green)}
+#prompt .garden .icon{width:40px;height:38px}
+#replay{margin-top:14px}
+.answers{justify-content:center;gap:clamp(24px,4vw,60px);padding:25px 0 27px}
+.answers .block{--size:clamp(72px,12vw,108px)}
+.answers .retry{animation:retry .42s}
+.answers .correct{animation:hop .55s;outline:4px dashed var(--green);outline-offset:10px}
+.answers button:disabled:not(.correct){opacity:.5}
+#response{min-height:34px;font-weight:800;color:#855428;margin-top:5px}
+#response:has(.icon){color:#4d7b41;font-size:20px}
+#follow{min-height:60px;display:grid;place-items:center;margin-top:7px}
+.hint{color:#527547;border-radius:25px;background:#ecf1dd;padding:6px 20px}
+.win{padding:10px 0 20px}
+.win p{margin:14px auto 27px}
+.seedling{width:200px;height:172px;position:relative;margin:10px auto 25px;border-radius:50%;background:radial-gradient(ellipse,#fff0aa,transparent 70%)}
+.seedling::before,.seedling::after{content:"✦";color:#edab32;font-size:38px;position:absolute;top:38%;left:8%;animation:pop .7s .8s both}
+.seedling::after{left:77%;top:55%}
+.seedling span{position:absolute;bottom:9px;left:50%;margin-left:-15px;width:30px;height:21px;border-radius:45% 60%;background:#b47f41;box-shadow:0 7px 0 6px #d6a25b;animation:hop .45s}
+.stem{position:absolute;width:9px;background:#72a644;border-radius:15px;bottom:26px;height:95px;left:48%;animation:grow .85s .3s both;transform-origin:50% 100%}
+.stem i{position:absolute;width:60px;height:46px;border-radius:4px 100% 4px 100%;background:#80b84b;left:-56px;top:-20px;transform-origin:100% 100%;animation:grow .6s .68s both;box-shadow:inset -2px -6px #659c34}
+.stem i+i{left:6px;top:4px;border-radius:100% 4px 100% 4px;background:#a4c951;transform-origin:0 100%;animation-delay:.87s}
+@keyframes grow{0%{transform:scale(0)}70%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes retry{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@media(max-width:740px){
+  .map{max-width:445px;border-radius:30px;aspect-ratio:971/1619;background-image:url(../assets/images/map-mobile.webp)}
+  .stop{width:51%}
+  .stop img{width:53%}
+  .stop b{padding:14px 16px 8px;font-size:clamp(17px,4.5vw,22px)}
+  .stop span{font-size:14px}
+  .stop:nth-child(1){top:24%;left:33%}
+  .stop:nth-child(2){top:48%;left:66%}
+  .stop:nth-child(3){top:73%;left:32%}
+  .map-tools{flex-wrap:wrap;gap:15px}
+  .game-bar{margin:16px auto}
+  .game-bar button{font-size:14px;gap:4px}
+  .game-bar h1{font-size:clamp(19px,5.5vw,25px)}
+  .arena{padding:18px 4% 24px}
+  .plants{gap:5px}
+  .plants span{width:29px;height:29px}
+  .plants svg{width:19px}
+  #prompt{min-height:195px;margin:16px 0 0}
+  #prompt h2{font-size:22px}
+  #prompt .garden{max-width:290px;gap:10px;padding-inline:15px}
+  #prompt .garden .icon{width:35px}
+  .answers .block{--size:clamp(58px,18vw,94px)}
+  #response{font-size:15px}
+  .win .row .btn,#confirm .btn{padding-inline:14px}
+}
+@media(max-width:360px){
+  .game-bar button{font-size:12px}
+  #prompt .garden .icon{width:30px}
+  .answers{gap:20px}
+  #prompt h2{font-size:20px}
+  .stop img{width:47%}
+}
+@media(max-width:360px){.stop b{font-size:16px;padding:13px 12px 6px}}

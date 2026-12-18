@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遊戲樂園｜蒔客｜客語積木互動遊樂園</title>
+  <meta name="description" content="碰一下，數一下，開口說客話！和小石虎一起玩 NFC 數字與音節積木，認識四縣腔與海陸腔，親子共玩三款客語數字遊戲。">
+  <meta name="theme-color" content="#f9f5ec">
+  <link rel="icon" href="assets/logo/sprout.svg">
+  <link rel="preload" href="assets/fonts/tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/play.css">
+  <script defer src="js/content.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/learning.js"></script>
+  <script defer src="js/play.js"></script>
+</head>
+<body data-page="play">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header></header>
+  <main id="main">
+    <div id="park">
+      <div class="page-head">
+        <h1><i data-icon="game"></i>遊戲樂園</h1>
+        <p>跟著小路選一關，種出你的第一株小苗！</p>
+      </div>
+      <section class="map wrap" aria-label="田園探險地圖">
+        <button class="stop honey" data-level="1" aria-haspopup="dialog">
+          <img src="assets/characters/speak.webp" alt=""><span>第 1 關</span><b>聽聲找積木<i data-icon="next"></i></b>
+        </button>
+        <button class="stop sky" data-level="2" aria-haspopup="dialog">
+          <img src="assets/products/numbers.webp" alt=""><span>第 2 關</span><b>數字配對趣<i data-icon="next"></i></b>
+        </button>
+        <button class="stop peach" data-level="3" aria-haspopup="dialog">
+          <img src="assets/products/math.webp" alt=""><span>第 3 關</span><b>小小運算家<i data-icon="next"></i></b>
+        </button>
+      </section>
+      <div class="map-tools wrap">
+        <div id="collection"></div>
+        <div class="accent" role="group" aria-label="遊戲腔調"></div>
+      </div>
+      <p class="note" id="mode"></p>
+    </div>
+    <section class="wrap game" id="game" hidden aria-label="遊戲挑戰">
+      <div class="game-bar">
+        <button id="exit"><i data-icon="left"></i>回到地圖</button>
+        <h1 id="game-title"></h1>
+        <button id="restart"><i data-icon="repeat"></i>重新開始</button>
+      </div>
+      <div class="panel arena">
+        <div class="progress" aria-label="答題進度"></div>
+        <div id="task"></div>
+      </div>
+    </section>
+    <dialog id="start" aria-labelledby="start-title"></dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title"></dialog>
+  </main>
+  <footer></footer>
+</body>
+</html>
