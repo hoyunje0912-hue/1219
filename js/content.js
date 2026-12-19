@@ -20,8 +20,11 @@ const Shike = {
     { han: '水', sixian: 'sui³¹', hailu: 'shui²⁴', id: 15082 },
     { han: '田', sixian: 'tien¹¹', hailu: 'tien⁵⁵', id: 15519 }
   ],
-  // 有授權的錄音放到 assets/audio/腔調/數字.mp3，再填入可用數字，如 [0, 1, 2]。
-  recordings: { sixian: [], hailu: [] },
+  // 教育部《臺灣客語辭典》完整原音，來源及授權見 assets/audio/SOURCES.txt。
+  recordings: {
+    sixian: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    hailu:  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
   audioPath(accent, n) {
     return this.recordings[accent].includes(n) ? 'assets/audio/' + accent + '/' + n + '.mp3' : '';
   },

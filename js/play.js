@@ -5,7 +5,6 @@ const digits=Shike.numbers.map((_,i)=>i);
 const park=$('#park'), game=$('#game'), task=$('#task'), start=$('#start');
 const completed=new Set((prefs.read('finished')||'').split(',').map(Number).filter(x=>[1,2,3].includes(x)));
 let level,questions,index,solved,finished,pictures;
-let imageOnly=false;
 const pick=values=>values[Math.floor(Math.random()*values.length)];
 function shuffle(values) {
   const list=[...values];
@@ -16,14 +15,14 @@ function shuffle(values) {
   return list;
 }
 // 一局採同一種作答方式。該腔調未備齊十個錄音時，改以數圖出題。
-const needImages=()=>imageOnly || digits.some(n=>!Shike.audioPath(accent,n));
+const needImages=()=>digits.some(n=>!Shike.audioPath(accent,n));
 function refreshMap() {
   $$('.stop').forEach((b,i)=>{
     b.classList.toggle('done',completed.has(i+1));
     $('span',b).innerHTML=completed.has(i+1)?icon('check')+'已過關':'第 '+(i+1)+' 關';
   });
   $('#collection').innerHTML=icon('leaf')+'已收集 '+completed.size+' / 3 株小苗';
-  $('#mode').textContent=needImages()?'第一關採看圖試玩 · '+Shike.accents[accent]+'錄音尚未備齊，先來數數小苗。':'第一關可以聽客語找積木，也能選擇看圖試玩。';
+  $('#mode').textContent=needImages()?'第一關採看圖試玩 · '+Shike.accents[accent]+'錄音尚未備齊，先來數數小苗。':'選好腔調，三關都能聽客語！第一關也可以看圖試玩。';
 }
 function showMap() {
   voice.stop();
@@ -40,16 +39,18 @@ function introduce(which) {
     explanation=needImages()?'數數看有幾株小苗，再找出一樣多的數字積木。':'按下喇叭聽一個客語數字，再選出正確的積木。想聽幾次都可以！';
     if(needImages())extra='<p class="notice">看圖試玩 · 這個腔調尚未備齊錄音</p>';
     else extra='<button id="as-image" class="text-link">改成看圖試玩</button>';
-  } else if(level===2) explanation='看看客語拼音，找出它的數字朋友。不確定時，可以打開小提示。';
-  else explanation='讀一讀算式，選出問號裡的數字。遇到除法，想想怎麼分才會一樣多。';
+  } else if(level===2 && needImages()) explanation='看看客語拼音，找出它的數字朋友。不確定時，可以打開小提示。';
+  else if(level===3 && needImages()) explanation='讀一讀算式，選出問號裡的數字。';
+  else if(level===2) explanation='看看拼音、聽聽客語，找出它的數字朋友。想再聽一次，就按小喇叭！';
+  else explanation='點算式裡的數字聽客語，選出問號裡的數字。答對後，跟著念一次答案！';
   start.innerHTML=`<div class="modal-inner">
     <button class="circle" data-close aria-label="關閉說明">${icon('close')}</button>
     <img src="${$('.stop[data-level="'+level+'"] img').getAttribute('src')}" alt="">
-    <div class="kicker">第 ${level} 關 · 共 ${COUNT} 題${level<3?' · '+Shike.accents[accent]:''}</div>
+    <div class="kicker">第 ${level} 關 · 共 ${COUNT} 題 · ${Shike.accents[accent]}</div>
     <h2 id="start-title">${levels[level-1]}</h2><p>${explanation}</p>
     ${needImages()?extra:''}<button class="btn gold" id="begin">${icon('play')}開始遊戲</button>
     ${needImages()?'':extra}</div>`;
-  $('#begin').onclick=()=>{start.close(); begin(needImages())};
+  $('#begin').onclick=()=>{start.close(); begin(level===1 && needImages())};
   if($('#as-image')) $('#as-image').onclick=()=>{start.close();begin(true)};
   openDialog(start);
   $('#begin').focus({preventScroll:true});
@@ -98,33 +99,54 @@ function progress() {
 function imagePrompt() {
   return `<div class="tag">${icon('photo')}看圖試玩</div><h2 tabindex="-1">有幾株小苗呢？</h2>${garden(questions[index].answer)}`;
 }
+// 題目和正解共用同一個重聽按鈕。算式中的數字則能逐一點讀。
+function listenButton(n,label) {
+  if(!Shike.audioPath(accent,n))return '';
+  return `<button id="replay" class="btn" aria-pressed="false">${icon('audio')}${wave}${label}</button>`;
+}
+function operand(n) {
+  if(!Shike.audioPath(accent,n))return String(n);
+  return `<button class="operand" data-digit="${n}" aria-label="聽 ${n} 的客語發音" aria-pressed="false">${n}${icon('audio')}${wave}</button>`;
+}
+function readDigit(n,button) {
+  $('#audio-note').textContent='';
+  voice.play(n,button,blocked=>{
+    if(blocked) {
+      $('#audio-note').textContent='請點一下題目上的喇叭播放客語。';
+    } else if(level===1 && !solved) {
+      pictures=true;
+      $('#prompt').innerHTML=imagePrompt();
+      $('#response').textContent='錄音暫時無法播放，這一局換成看圖試玩吧！';
+    } else {
+      $('#audio-note').textContent='錄音暫時無法播放，可以再按一次。';
+    }
+  });
+}
 function showQuestion() {
   voice.stop(); solved=false; progress();
   const q=questions[index];
   let prompt;
   if (level===1) {
     prompt=pictures ? imagePrompt() : `<div class="tag">${Shike.accents[accent]}</div><h2 tabindex="-1">你聽到哪個數字？</h2>
-      <button id="replay" class="btn" aria-pressed="false">${icon('audio')}${wave}聽發音</button>`;
+      ${listenButton(q.answer,'聽發音')}`;
   } else if(level===2) {
     prompt=`<div class="tag">${Shike.accents[accent]}</div><h2 tabindex="-1">這個拼音是哪個數字？</h2>
-      <div class="pinyin">${Shike.numbers[q.answer][accent]}</div>`;
+      <div class="pair"><div class="pinyin">${Shike.numbers[q.answer][accent]}</div>${listenButton(q.answer,'聽發音')}</div>`;
   } else {
-    prompt=`<div class="tag">算一算</div><h2 tabindex="-1">問號裡應該放幾呢？</h2>
-      <div class="equation">${q.a} ${q.op} ${q.b} = <b>?</b></div>`;
+    prompt=`<div class="tag">${Shike.accents[accent]} · ${needImages()?'算一算':'點數字聽發音'}</div><h2 tabindex="-1">問號裡應該放幾呢？</h2>
+      <div class="equation">${operand(q.a)} ${q.op} ${operand(q.b)} = <b>?</b></div>`;
   }
   task.innerHTML=`<div id="prompt">${prompt}</div>
+    <p id="audio-note" class="note" role="status"></p>
     <div class="answers">${q.options.map(n=>block(n)).join('')}</div>
     <div id="response" role="status"></div>
     <div id="follow"><button class="hint">${icon('leaf')}給我小提示</button></div>`;
   $('#prompt h2').focus({preventScroll:true});
-  if($('#replay')) {
-    const replay=$('#replay');
-    replay.onclick=()=>voice.play(q.answer,replay,()=>{
-      imageOnly=pictures=true;
-      $('#prompt').innerHTML=imagePrompt();
-      $('#response').textContent='這段錄音無法播放，換成看圖試玩吧！';
-    });
-    replay.click();
+  $$('.operand').forEach(b=>b.onclick=()=>readDigit(Number(b.dataset.digit),b));
+  const replay=$('#replay');
+  if(replay) {
+    replay.onclick=()=>readDigit(q.answer,replay);
+    if(chime.enabled)replay.click();
   }
   $$('.answers .block').forEach(b=>b.onclick=()=>answer(b));
   $('.hint').onclick=()=>{
@@ -144,11 +166,21 @@ function answer(b) {
     $('#response').textContent=level===1&&!pictures?'再聽一次，試試別塊積木！':'差一點點，再試一次吧！';
     return;
   }
-  solved=true; voice.stop();
+  solved=true;
+  $('#audio-note').textContent='';
   b.classList.add('correct');
   $$('.answers .block').forEach(button=>button.disabled=true);
-  if(level===3)$('.equation b').textContent=q.answer;
-  chime.play(); $('.plants span:not(.grown)').classList.add('grown');
+  if(level===3){
+    voice.stop();
+    $('.equation b').innerHTML=operand(q.answer);
+    const result=$('.equation b button');
+    if(result)result.onclick=()=>readDigit(q.answer,result);
+  }
+  // 先讓孩子作答，才讀出算式答案。既有發音未結束時不重播或疊加音效。
+  const answerVoice=level===3?$('.equation b button'):$('#replay');
+  if(!answerVoice)chime.play();
+  else if(chime.enabled && !voice.current)answerVoice.click();
+  $('.plants span:not(.grown)').classList.add('grown');
   $('.plants').setAttribute('aria-label','已答對 '+(index+1)+' 題');
   const reading=level===3 ? `${q.a} ${q.op} ${q.b} = ${q.answer}` : `${q.answer} · ${Shike.numbers[q.answer][accent]}`;
   $('#response').innerHTML=icon('check')+' 答對了！ '+reading;
@@ -161,6 +193,7 @@ function answer(b) {
   $('#advance').focus({preventScroll:true});
 }
 function finish() {
+  voice.stop();
   finished=true;
   completed.add(level); prefs.save('finished',[...completed].join(','));
   $('#restart').hidden=true;
@@ -188,7 +221,7 @@ function askReset(exit) {
 $('#exit').onclick=()=>askReset(true);
 $('#restart').onclick=()=>askReset(false);
 $$('.stop').forEach(b=>b.onclick=()=>introduce(Number(b.dataset.level)));
-mountAccent($('.accent'),()=>{ imageOnly=false;refreshMap();replaceQuery({accent}) });
+mountAccent($('.accent'),()=>{ refreshMap();replaceQuery({accent}) });
 refreshMap();
 if(/^[123]$/.test(query.get('level')||'')) introduce(Number(query.get('level')));
 start.addEventListener('close',()=>{if(!park.hidden)replaceQuery({accent})});

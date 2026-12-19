@@ -17,6 +17,7 @@
 #collection{font-weight:800}
 #collection svg{color:#76a54c;margin-right:8px}
 #mode{text-align:center;padding:0 16px}
+.credit{text-align:center;margin:26px auto 0;text-wrap:balance}
 .kicker{justify-content:center;font-size:16px}
 .modal-inner h2{margin:9px 0 10px}
 .modal-inner p{max-width:365px;margin-inline:auto}
@@ -41,11 +42,25 @@
 .tag svg{width:18px;margin-right:6px}
 #prompt h2,.win h2{outline:none;font-size:clamp(24px,2.25vw,32px)}
 .pinyin,.equation{font-size:clamp(40px,4vw,60px);font-weight:1000;line-height:1.5}
-.equation b{color:#cc6031;border:3px dashed #e8bb5f;background:#fff3d3;display:inline-block;width:1.36em;line-height:1.2;border-radius:16px}
+.pair,.equation{display:flex;align-items:center;justify-content:center}
+.pair{gap:clamp(12px,2.5vw,28px);margin:8px 0;flex-wrap:wrap}
+.pair .pinyin{line-height:1.2}
+.pair #replay{margin-top:0;min-width:140px;padding-inline:16px}
+.equation{gap:.24em;font-size:clamp(32px,9vw,54px);margin:4px 0 12px}
+.operand,.equation b{position:relative;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:30%;font-weight:1000;line-height:1}
+.operand{background:#e8f1dc;box-shadow:0 4px #c5d8ae;transition:background .15s,transform .15s}
+.operand:active{transform:translateY(3px)}
+.operand>.icon,.operand>.wave{position:absolute;right:-.15em;bottom:-.37em;font-size:clamp(15px,1.5vw,20px);color:white;background:#50794b;width:1.65em;height:1.65em;border:2px solid var(--paper);border-radius:50%;padding:.22em}
+.operand>.wave{gap:1px;justify-content:center}
+.operand .wave i{width:2px}
+.equation b{color:#b95c2b;outline:3px dashed #e8bb5f;outline-offset:-3px;background:#fff3d3}
+.equation b .operand{background:#ffdf88;box-shadow:0 4px #e8bb5f;z-index:1}
+.equation .operand:is(:hover,.speaking){background:#cfebaf;color:var(--pine)}
+#audio-note{color:#855428}
 #prompt .garden{width:315px;height:102px;gap:13px;background:#f3f4da;border-radius:28px;padding:6px 20px}
 #prompt .garden span{font-weight:800;color:var(--green)}
 #prompt .garden .icon{width:40px;height:38px}
-#replay{margin-top:14px}
+#replay{margin-top:14px;min-width:162px}
 .answers{justify-content:center;gap:clamp(24px,4vw,60px);padding:25px 0 27px}
 .answers .block{--size:clamp(72px,12vw,108px)}
 .answers .retry{animation:retry .42s}
@@ -85,6 +100,8 @@
   .plants svg{width:19px}
   #prompt{min-height:195px;margin:16px 0 0}
   #prompt h2{font-size:22px}
+  .pair .pinyin{font-size:clamp(30px,9vw,40px)}
+  .pair #replay{min-width:117px;padding-inline:12px;gap:7px}
   #prompt .garden{max-width:290px;gap:10px;padding-inline:15px}
   #prompt .garden .icon{width:35px}
   .answers .block{--size:clamp(58px,18vw,94px)}
