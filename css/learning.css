@@ -21,3 +21,5 @@ button.block:enabled:active{transform:translateY(4px)}
 .speaking>.icon{display:none}
 @keyframes wave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @media(max-width:520px){.accent button{font-size:15px;padding:9px 17px}}
+.credit .source,.credit a{white-space:nowrap}
+@media(max-width:640px){.credit .source{display:block}}

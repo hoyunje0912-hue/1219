@@ -26,7 +26,8 @@ const voice={
     if(!this.current)return;
     const {audio,button}=this.current;
     this.current=null;
-    audio.onended=audio.onerror=null;
+    audio.onended=audio.onerror=audio.onplaying=null;
+    clearTimeout(this.timeout);
     audio.pause();
     button.classList.remove('speaking');
     button.setAttribute('aria-pressed','false');
@@ -39,11 +40,14 @@ const voice={
     if(!url){onError(); return}
     const audio=new Audio(url);
     this.current={audio,button};
-    const fail=()=>{
+    const fail=error=>{
       if(this.current?.audio!==audio)return;
       this.stop();
-      onError();
+      onError(error?.name==='NotAllowedError');
     };
+    // 慢速網路不讓聽力題一直停在下載狀態。
+    this.timeout=setTimeout(fail,8000);
+    audio.onplaying=()=>clearTimeout(this.timeout);
     audio.onended=()=>{ if(this.current?.audio===audio)this.stop() };
     audio.onerror=fail;
     button.setAttribute('aria-pressed','true');
@@ -52,6 +56,8 @@ const voice={
   }
 };
 window.addEventListener('pagehide',()=>voice.stop());
+document.addEventListener('visibilitychange',()=>{ if(document.hidden)voice.stop() });
+sound.addEventListener('click',()=>voice.stop());
 const wave='<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
 function block(n,interactive=true) {
   const tag=interactive?'button':'span';

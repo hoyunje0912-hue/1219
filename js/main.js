@@ -86,7 +86,7 @@ const chime = {
 const sound = $('#sound');
 function showSound() {
   sound.innerHTML=icon(chime.enabled?'audio':'muted');
-  sound.title=(chime.enabled?'關閉':'開啟')+'遊戲音效';
+  sound.title=(chime.enabled?'關閉':'開啟')+'音效與自動朗讀';
   sound.setAttribute('aria-label',sound.title);
 }
 showSound();
@@ -96,7 +96,7 @@ sound.onclick=()=>{
   chime.play(); showSound();
   const tip=document.createElement('span');
   tip.className='sound-tip';
-  tip.textContent=chime.enabled?'遊戲音效已開啟':'遊戲音效已關閉';
+  tip.textContent=chime.enabled?'音效與自動朗讀已開啟':'已靜音，仍可點按聽發音';
   tip.setAttribute('role','status');
   sound.append(tip);
   setTimeout(()=>tip.remove(),1650);

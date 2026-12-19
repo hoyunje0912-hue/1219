@@ -1,0 +1,31 @@
+四縣腔、海陸腔 0～9 之數字發音
+© 中華民國教育部《臺灣客語辭典》
+https://hakkadict.moe.edu.tw/
+創用 CC 姓名標示－禁止改作 3.0 臺灣
+https://creativecommons.org/licenses/by-nd/3.0/tw/
+授權說明 https://hakkadict.moe.edu.tw/directions/答客問/版本授權
+
+各段錄音均使用教育部網站的完整 MP3 原檔，僅依腔調及數字重新命名。
+詞目與音檔編號對照參考教育部《臺灣客家語常用詞辭典》資料
+https://github.com/g0v/moedict-data-hakka
+
+sixian/0.mp3  零  https://hakkadict.moe.edu.tw/static/audio/hk0000007390-1-1.mp3
+hailu/0.mp3  零  https://hakkadict.moe.edu.tw/static/audio/hk0000007390-1-2.mp3
+sixian/1.mp3  一  https://hakkadict.moe.edu.tw/static/audio/hk0000005821-1-1.mp3
+hailu/1.mp3  一  https://hakkadict.moe.edu.tw/static/audio/hk0000005821-1-2.mp3
+sixian/2.mp3  二  https://hakkadict.moe.edu.tw/static/audio/hk0000009285-1-1.mp3
+hailu/2.mp3  二  https://hakkadict.moe.edu.tw/static/audio/hk0000009285-1-2.mp3
+sixian/3.mp3  三  https://hakkadict.moe.edu.tw/static/audio/hk0000011041-1-1.mp3
+hailu/3.mp3  三  https://hakkadict.moe.edu.tw/static/audio/hk0000011041-1-2.mp3
+sixian/4.mp3  四  https://hakkadict.moe.edu.tw/static/audio/hk0000013813-1-1.mp3
+hailu/4.mp3  四  https://hakkadict.moe.edu.tw/static/audio/hk0000013813-1-2.mp3
+sixian/5.mp3  五  https://hakkadict.moe.edu.tw/static/audio/hk0000009140-1-1.mp3
+hailu/5.mp3  五  https://hakkadict.moe.edu.tw/static/audio/hk0000009140-1-2.mp3
+sixian/6.mp3  六  https://hakkadict.moe.edu.tw/static/audio/hk0000007813-1-1.mp3
+hailu/6.mp3  六  https://hakkadict.moe.edu.tw/static/audio/hk0000007813-1-2.mp3
+sixian/7.mp3  七  https://hakkadict.moe.edu.tw/static/audio/hk0000010631-1-1.mp3
+hailu/7.mp3  七  https://hakkadict.moe.edu.tw/static/audio/hk0000010631-1-2.mp3
+sixian/8.mp3  八  https://hakkadict.moe.edu.tw/static/audio/hk0000000166-1-1.mp3
+hailu/8.mp3  八  https://hakkadict.moe.edu.tw/static/audio/hk0000000166-1-2.mp3
+sixian/9.mp3  九  https://hakkadict.moe.edu.tw/static/audio/hk0000004217-1-1.mp3
+hailu/9.mp3  九  https://hakkadict.moe.edu.tw/static/audio/hk0000004217-1-2.mp3

@@ -1,1 +1,4 @@
-請將已授權的 sixian 客語數字發音存為 0.mp3 到 9.mp3，並在 js/content.js 啟用已備妥的數字。
+四縣腔 0.mp3～9.mp3 為教育部《臺灣客語辭典》原始數字錄音。
+創用 CC 姓名標示－禁止改作 3.0 臺灣，詳見上一層 SOURCES.txt 及各檔來源。
+https://creativecommons.org/licenses/by-nd/3.0/tw/
+若換用自有錄音，請同步更新來源標示及 js/content.js 的 recordings。
