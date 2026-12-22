@@ -29,3 +29,5 @@
   #pages{gap:2px}
   .book-links .btn{padding-inline:13px}
 }
+
+.book-links{flex-wrap:wrap;row-gap:18px}

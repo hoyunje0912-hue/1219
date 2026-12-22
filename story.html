@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小石虎的數字田｜蒔客親子繪本</title>
+<link rel="icon" href="assets/logo/sprout.svg">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="assets/logo/shike.svg" alt="蒔客">← 回首頁</a>
+  <strong id="name">小石虎的數字田</strong>
+  <button id="sound" hidden>開啟聲音</button>
+  <button id="zoom" hidden aria-pressed="false">放大閱讀</button>
+  <button id="menu" aria-haspopup="dialog">☰ 目錄</button>
+  <button id="full">全螢幕</button>
+</header>
+<main aria-label="繪本閱讀區">
+  <div id="book"></div>
+  <div id="zoomed" tabindex="0" aria-label="放大閱讀，可上下左右捲動" hidden></div>
+</main>
+<div id="tools">
+ <span id="info"></span>
+ <select id="accent" aria-label="客語腔調" hidden><option value="sixian">四縣腔</option><option value="hailu">海陸腔</option></select>
+ <button id="hear" hidden></button>
+ <a id="lesson" hidden href="learn.html">學習卡 ↗</a>
+ <a href="play.html" class="play" hidden>去玩數字遊戲 →</a>
+</div>
+<footer><button id="prev" aria-label="上一頁">←</button><div id="dots"></div><span id="count" aria-live="polite"></span><button id="next" aria-label="下一頁">→</button></footer>
+<dialog id="toc" aria-label="繪本目錄">
+  <button id="close">關閉目錄 ×</button><div id="grid"></div>
+  <p>數字錄音 © 教育部<a href="https://hakkadict.moe.edu.tw/" target="_blank" rel="noopener">《臺灣客語辭典》</a> · <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-ND 3.0 TW</a> · <a href="assets/audio/SOURCES.txt" target="_blank" rel="noopener">音檔來源</a></p>
+</dialog>
+<script src="js/content.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>

@@ -131,3 +131,10 @@ footer p{text-align:center;margin-top:22px;color:#576e58;font-size:13px;font-wei
   .end>div{gap:0 16px;max-width:275px}
   .end>div a{font-size:14px}
 }
+
+@media(min-width:1031px) and (max-width:1350px){
+ .bar{width:94%;gap:8px}
+ nav{gap:1px}
+ nav a{padding-inline:.55vw;font-size:clamp(14px,1.25vw,17px);gap:.32em}
+}
+@media(max-width:1030px){nav.open{max-height:calc(100dvh - 80px);overflow:auto}}

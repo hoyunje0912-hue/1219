@@ -10,7 +10,7 @@ const types = {
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon',
   '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav',
-  '.m4a': 'audio/mp4', '.ogg': 'audio/ogg'
+  '.mp4': 'video/mp4', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg'
 };
 
 function sendFile(req,res) {

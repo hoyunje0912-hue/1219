@@ -30,7 +30,7 @@ function icon(name) {
 }
 const pages = [
   ['index','首頁','home'], ['about','認識蒔客','leaf'], ['products','探索積木','cube'],
-  ['learn','客語學習','book'], ['play','遊戲樂園','game'], ['contact','聯絡我們','mail']
+  ['story','親子繪本','book'], ['learn','客語學習','book'], ['play','遊戲樂園','game'], ['contact','聯絡我們','mail']
 ];
 const brand = '<a href="index.html" class="brand" aria-label="蒔客 SHI KE 首頁"><img src="assets/logo/shike.svg" alt="蒔客"><span>SHI KE</span></a>';
 const page = document.body.dataset.page;

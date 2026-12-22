@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const pages = ['index', 'about', 'products', 'play', 'learn', 'contact'].map(name => name + '.html');
+const pages = ['index', 'story', 'about', 'products', 'play', 'learn', 'contact'].map(name => name + '.html');
 const folders = ['css', 'js', 'assets'];
 const publicFiles = [];
 function collect(folder) {
