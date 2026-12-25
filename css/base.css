@@ -23,6 +23,7 @@ button:disabled{cursor:default}
 :focus-visible{outline:4px solid #395dad;outline-offset:4px}
 .skip{position:fixed;top:-100px;left:10px;background:white;padding:10px;z-index:12}
 .skip:focus{top:8px}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .icon{width:1.28em;height:1.28em;display:inline-block;flex:none;vertical-align:middle;pointer-events:none}
 .wrap{width:min(86%,1180px);margin-inline:auto}
 .row,.actions,.btn,.text-link,.kicker,.circle,.bar,.end,.brand,nav,nav a{display:flex;align-items:center}
@@ -138,3 +139,16 @@ footer p{text-align:center;margin-top:22px;color:#576e58;font-size:13px;font-wei
  nav a{padding-inline:.55vw;font-size:clamp(14px,1.25vw,17px);gap:.32em}
 }
 @media(max-width:1030px){nav.open{max-height:calc(100dvh - 80px);overflow:auto}}
+.basket{position:relative;background:#ffecb0}
+.basket b{position:absolute;top:-5px;right:-5px;font-size:12px;background:#ba482a;color:white;border-radius:50px;min-width:21px;line-height:21px;padding-inline:4px}
+nav .i-bag{color:#d67a45}
+@media(min-width:1031px){
+ .bar{width:min(95%,1520px);gap:8px}
+ nav{gap:.17vw}
+ nav a{padding-inline:clamp(7px,.78vw,15px);font-size:clamp(14px,1.12vw,18px);gap:.32em}
+}
+@media(min-width:1031px) and (max-width:1220px){
+ .bar .brand span{display:none}
+ nav a{padding-inline:.48vw}
+}
+@media(max-width:400px){.bar .brand span{display:none}}

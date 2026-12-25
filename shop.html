@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f5ec">
+  <title>蒔客小舖｜NFC 客語數字互動啟蒙積木</title>
+  <link rel="icon" href="assets/logo/sprout.svg">
+  <link rel="stylesheet" href="css/base.css?v=store1">
+  <link rel="stylesheet" href="css/shop.css">
+  <script defer src="js/content.js"></script>
+  <script defer src="js/main.js?v=store1"></script>
+  <script defer src="js/shop.js"></script>
+</head>
+<body data-page="shop">
+<a class="skip" href="#main">跳至主要內容</a>
+<header></header>
+<main class="wrap" id="main">
+  <div class="trail">
+    <div><a href="index.html">首頁</a>　/　<a href="shop.html">蒔客小舖</a><span id="crumb"></span></div>
+    <a href="#cart" class="cart-link"><i data-icon="cart"></i>購物車（<span id="count">0</span>）</a>
+  </div>
+  <div id="itemPage" class="view">
+    <section class="product-layout">
+      <div class="gallery">
+        <button type="button" id="zoomImage" aria-label="放大商品圖片" aria-haspopup="dialog">
+          <img src="assets/products/set.webp" alt="蒔客客語積木禮盒全套示意圖" id="productImage" fetchpriority="high">
+          <span aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span>
+        </button>
+        <div class="thumbs">
+          <button aria-pressed="true" aria-label="查看禮盒全套"><img src="assets/products/set.webp" alt="蒔客客語積木禮盒全套示意圖"></button>
+          <button aria-pressed="false" aria-label="查看積木細節"><img src="assets/products/tray.webp" alt="木盒裡的數字與運算積木示意圖"></button>
+          <small class="note">設計示意圖</small>
+        </div>
+      </div>
+      <div class="info">
+        <div class="kicker"><i data-icon="leaf"></i>蒔客小舖　/　親子共玩</div>
+        <h1 tabindex="-1">NFC 客語數字<br>互動啟蒙積木</h1>
+        <p>挑一塊積木，用手機輕輕一碰，聽小石虎用客語念數字。和孩子輪流出題，從數一數玩到算一算。</p>
+        <div class="tags"><span class="mint">0 到 9 數字</span><span class="sky">四縣腔・海陸腔</span><span class="honey">NFC 感應</span></div>
+        <div class="price"><strong id="price"></strong><span>／ 組</span></div>
+        <div class="qty-line">購買數量<div id="productStepper"></div></div>
+        <div class="buy-row"><button class="btn" id="add"><i data-icon="cart"></i>加入購物車</button><button class="btn gold" id="buy">立即購買</button></div>
+        <p class="demo">期末展示用・模擬結帳，不會扣款或出貨。</p>
+        <div class="notice" role="status" id="limit"></div>
+        <details><summary>怎麼和孩子一起玩？</summary><p>找一塊數字積木，數數上面的石虎，再用支援 NFC 的手機感應，跟著學習卡念一遍。也可以先<a href="learn.html?number=3">試聽數字 3</a>。</p></details>
+        <details><summary>禮盒與使用說明</summary><p>圖中呈現數字積木、運算積木、木製收納盤、布袋、家長手冊及玩法卡。手機為情境道具。圖上的數字和拼音僅示意，教學請參考<a href="learn.html">客語學習卡</a>。</p></details>
+      </div>
+    </section>
+    <dialog id="galleryModal" aria-label="商品大圖"><button class="circle" data-close aria-label="關閉大圖"><i data-icon="close"></i></button><img alt=""></dialog>
+  </div>
+  <div id="orderPage" class="view" hidden>
+    <ol class="steps"><li>購物車</li><li>填寫資料</li><li>確認訂單</li><li>完成</li></ol>
+    <h1 tabindex="-1" id="orderTitle"></h1>
+    <p id="message" role="status"></p>
+    <div class="checkout-grid">
+      <section id="bagPanel" class="panel">
+        <div id="empty" hidden>
+          <img src="assets/products/box.webp" alt=""><h2>購物車還是空的</h2>
+          <a class="btn gold" href="shop.html">去挑積木</a>
+        </div>
+        <div id="bagLine">
+          <img src="assets/products/set.webp" alt="積木禮盒">
+          <div><h2>NFC 客語數字互動啟蒙積木</h2><p id="unit"></p>
+            <div id="bagStepper"></div></div>
+          <button id="remove" class="under">移除</button>
+        </div>
+      </section>
+      <form id="shipping" class="panel" hidden autocomplete="off">
+        <div class="pair"><h2>收件資料</h2><button class="under" type="button" id="fill">填入範例資料</button></div>
+        <p class="note">請使用虛構資料。收件資料僅供本頁預覽，不會上傳。</p>
+        <label>收件人<input id="recipient" required maxlength="30" placeholder="範例姓名" pattern=".*\S.*"></label>
+        <label>手機號碼<input id="phone" type="tel" required inputmode="numeric" maxlength="10" pattern="09[0-9]{8}" placeholder="09 開頭的 10 碼號碼" title="請輸入 09 開頭的 10 碼號碼"></label>
+        <label>配送方式<select id="method"><option>宅配到府</option><option>超商取貨</option></select></label>
+        <label><span id="destLabel">收件地址</span><input id="destination" required maxlength="95" minlength="3" pattern=".*\S.*" placeholder="請輸入示範地址"></label>
+        <label>付款方式<select id="pay"><option>取貨付款（模擬）</option><option>信用卡（模擬，免填卡號）</option></select></label>
+      </form>
+      <section id="review" class="panel" hidden>
+        <h2>核對收件與付款資料</h2>
+        <dl></dl>
+        <button class="under" type="button" id="revise">修改資料</button>
+      </section>
+      <aside id="bill" class="panel">
+        <h2>訂單摘要</h2>
+        <p id="summary"></p>
+        <div class="pair">商品小計<b id="sub"></b></div>
+        <div class="pair">運費<b>NT$0</b></div>
+        <div class="pair total">總計<strong id="total"></strong></div>
+        <p class="demo">模擬交易，不會扣款或出貨。</p>
+        <button class="btn gold" id="proceed" type="button"></button>
+        <button class="under" id="back" type="button"></button>
+      </aside>
+    </div>
+    <section id="done" class="panel" hidden>
+      <img src="assets/characters/tiger.webp" alt="小石虎揮手">
+      <h2>謝謝你和小石虎一起玩！</h2>
+      <p id="receipt"></p>
+      <p class="demo">體驗到此完成，沒有實際訂單、扣款或寄送。</p>
+      <div class="row"><a class="btn white" href="shop.html">回到小舖</a><a class="btn gold" href="play.html">去玩遊戲</a></div>
+    </section>
+  </div>
+</main>
+<footer></footer>
+</body>
+</html>

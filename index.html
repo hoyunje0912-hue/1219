@@ -8,33 +8,26 @@
   <meta name="theme-color" content="#f9f5ec">
   <link rel="icon" href="assets/logo/sprout.svg">
   <link rel="preload" href="assets/fonts/tc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/index.css?v=tiger1">
+  <link rel="stylesheet" href="css/base.css?v=store1">
+  <link rel="stylesheet" href="css/index.css?v=3d">
   <script defer src="js/content.js"></script>
-  <script defer src="js/main.js"></script>
-  <script defer src="js/tiger.js"></script>
+  <script defer src="js/main.js?v=store1"></script>
+  <script defer src="js/tiger.js?v=3d"></script>
 </head>
 <body data-page="index">
   <a class="skip" href="#main">跳至主要內容</a>
   <header></header>
   <main id="main">
     <section class="hero">
-      <div class="scene"><div class="meadow"><img src="assets/images/meadow.webp" fetchpriority="high" alt="頭頂嫩芽的小石虎在田野裡，靠著 1、2、3 積木揮手" width="2021" height="778">
-        <button type="button" class="cub" id="cub" aria-label="點小石虎，和牠聊天或玩找數字"></button>
-        <button type="button" class="cube" data-digit="1" aria-label="數字積木 1，聽客語"></button>
-        <button type="button" class="cube" data-digit="2" aria-label="數字積木 2，聽客語"></button>
-        <button type="button" class="cube" data-digit="3" aria-label="數字積木 3，聽客語"></button>
-        <svg class="cub-art" viewBox="0 0 1010 389" aria-hidden="true">
-          <defs>
-            <path id="cub-heart" d="M0 8C-4 4-13-2-8-7Q-4-11 0-6Q5-11 8-7C13-2 4 5 0 8Z" fill="#ff8774" stroke="#fff6d9" stroke-width="1.2"/>
-            <path id="cub-star" d="M0-10Q1-2 9 0Q1 2 0 10Q-2 2-9 0Q-2-2 0-10" fill="#ffdf56" stroke="#fff8ce" stroke-width="1.4"/>
-          </defs>
-          <g class="eyes love"><use href="#cub-heart" x="647" y="133"/><use href="#cub-heart" x="734" y="148"/></g>
-          <g class="eyes shine"><use href="#cub-star" x="647" y="133"/><use href="#cub-star" x="734" y="148"/></g>
-          <g class="flourish"><use href="#cub-heart" x="561" y="94"/><use href="#cub-star" x="529" y="68"/><use href="#cub-star" x="838" y="138"/></g>
-        </svg>
-      </div>
-      <label for="cub" class="cub-talk"><span aria-hidden="true">點點我！</span><span role="status" aria-atomic="true"></span></label>
+      <div class="scene">
+        <div class="stage">
+          <canvas id="model" aria-hidden="true"></canvas>
+          <button type="button" id="cub" aria-label="小石虎，點一下互動，左右拖曳或按方向鍵轉身"></button>
+          <button type="button" class="cube" data-digit="1" aria-label="數字積木 1，聽客語"></button>
+          <button type="button" class="cube" data-digit="2" aria-label="數字積木 2，聽客語"></button>
+          <button type="button" class="cube" data-digit="3" aria-label="數字積木 3，聽客語"></button>
+        </div>
+        <label for="cub" class="cub-talk"><span aria-hidden="true">點我打招呼！<small>↔ 左右拖動我</small></span><span role="status" aria-atomic="true"></span></label>
       </div>
       <div class="hero-text">
         <div class="kicker"><i data-icon="leaf"></i>客語積木互動遊樂園</div>
@@ -42,7 +35,7 @@
         <p>一起走進蒔客的積木遊樂園，<br>從遊戲中種下客語的小小種子！</p>
         <div class="row">
           <a class="btn gold" href="play.html"><i data-icon="game"></i>開始玩遊戲</a>
-          <a class="btn white" href="about.html"><i data-icon="book"></i>認識蒔客</a>
+          <a class="btn white" href="shop.html"><i data-icon="bag"></i>選購積木</a>
         </div>
       </div>
     </section>
@@ -76,12 +69,12 @@
       </div>
     </section>
     <section class="wrap feature product-feature">
-      <img class="case" src="assets/products/box.webp" loading="lazy" alt="打開收納盒，裡面有各種顏色的積木，為產品示意圖">
+      <img class="case" src="assets/products/set.webp" loading="lazy" alt="蒔客 NFC 客語積木禮盒與收納袋示意圖">
       <div>
-        <div class="kicker"><i data-icon="cube"></i>積木小圖鑑</div>
+        <div class="kicker"><i data-icon="cube"></i>蒔客小舖</div>
         <h2>小小積木，<br>藏著什麼聲音？</h2>
         <p>用手機靠近 NFC 客語數字與音節互動啟蒙積木，就能開啟對應的學習卡。手邊沒有積木，也可以直接點選數字，和小石虎一起練習。</p>
-        <a class="btn" href="products.html">探索積木<i data-icon="right"></i></a>
+        <a class="btn" href="shop.html">選購積木<i data-icon="right"></i></a>
       </div>
     </section>
   <p class="wrap cub-credit"><span class="source">錄音 © 教育部<a href="https://hakkadict.moe.edu.tw/" target="_blank" rel="noopener noreferrer">《臺灣客語辭典》</a></span> <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener noreferrer">CC BY-ND 3.0 TW</a> · <a href="assets/audio/SOURCES.txt" target="_blank" rel="noopener">音檔來源</a></p>
